@@ -45,6 +45,11 @@ def check_line(line: str) -> None:
     # The punchline needs its full stop: the twist lands on the last
     # word, so the line must end with a period, not trail off.
     assert line.endswith("."), "entry must end with a period"
+    # A one-breath joke reads flat with a stumble in the middle: no
+    # double space anywhere, and the twist must sit at the very end —
+    # the last two words are the punchline, so nothing may follow them.
+    assert "  " not in line, "entry must not contain a double space"
+    assert line.lower().endswith("couples therapy."), "entry must end on the twist"
     # The joke's three beats must all be in the line: the helpful
     # reorder, the snack log, and the therapy twist at the end.
     lowered = line.lower()
